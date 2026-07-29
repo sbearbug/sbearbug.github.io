@@ -1,7 +1,7 @@
 #模块
 强化学习优化，用的算法是PPO(Proximal Policy Optimization)，公式为
 
-$$\
+$$
 \operatorname{objective}(\phi)
 =
 \mathbb{E}_{(x,y)\sim D_{\pi_\phi^{\mathrm{RL}}}}
@@ -25,7 +25,6 @@ r_\theta(x,y)
 \pi_\phi^{\mathrm{RL}}(x)
 \right)
 \right]
-\
 $$
 
 这个式子的目标是**最大化**，并且是由多块拼在一起的：
