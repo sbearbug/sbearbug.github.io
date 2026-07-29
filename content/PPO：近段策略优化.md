@@ -1,7 +1,7 @@
 #模块
 强化学习优化，用的算法是PPO(Proximal Policy Optimization)，公式为
 
-$$
+$$\
 \operatorname{objective}(\phi)
 =
 \mathbb{E}_{(x,y)\sim D_{\pi_\phi^{\mathrm{RL}}}}
@@ -25,6 +25,7 @@ r_\theta(x,y)
 \pi_\phi^{\mathrm{RL}}(x)
 \right)
 \right]
+\
 $$
 
 这个式子的目标是**最大化**，并且是由多块拼在一起的：
@@ -49,5 +50,12 @@ $\pi^{RL}_\phi$表示的是正在训练、不断更新的模型，而$\pi^{SFT}$
 
 > [!warning] 这里的PPO是强化学习，$\mathbb{E}_{(x,y)\sim D_{\pi_\phi^{\mathrm{RL}}}}$中就可以看出来，不是和之前的reward model一样从dataset中取样本，而是从当前的模型中取样本。也就是说，取出来的样本是会变化的，因为模型本身在不断的更新，因此这是个强化学习的过程，也就是无监督学习，和之前的监督学习不同。
 
-出处
-[[Instruct GPT]]
+相关笔记
+[[Instruct GPT]]：出处
+[[GRPO：组相对优化策略]]：后续的优化
+[[PPO vs GRPO]]：对比
+
+备注：
+InstructGPT中写的PPO忽略了PPO怎么用reward更新参数这一部分，只写了reward是怎么定义的，把这两个部分合并后的公式为
+$$L^{CLIP+KL+ptx}(\phi) = \frac{1}{|D|}\sum_{(x,y)\in D}\min\left(\frac{\pi^{RL}_\phi(y|x)}{\pi^{RL}_{\phi_{old}}(y|x)}\hat{A}, \ \text{clip}\left(\frac{\pi^{RL}_\phi(y|x)}{\pi^{RL}_{\phi_{old}}(y|x)}, 1-\varepsilon, 1+\varepsilon\right)\hat{A}\right) + \gamma E_{x\sim D_{pretrain}}[\log(\pi^{RL}_\phi(x))]$$
+

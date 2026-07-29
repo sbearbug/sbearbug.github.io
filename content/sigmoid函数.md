@@ -5,6 +5,4 @@ $$
 \sigma(x) = \frac{1}{1 + e^{-x}}
 $$
 用处：
-[[Reward Model]]
-[[GPT]]
-[[ViT]]
+[[Reward Model：奖励模型]]

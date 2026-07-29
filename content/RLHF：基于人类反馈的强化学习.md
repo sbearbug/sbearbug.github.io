@@ -5,4 +5,4 @@ RLHF，即Reinforcement Learning from Human Feedback，基于人类反馈的强�
 - 用强化学习算法（比如PPO）去优化策略模型，让它朝着reward model打分更高的方向走
 
 具体实践
-[[PPO]]
+[[PPO：近段策略优化]]
